@@ -21,7 +21,7 @@ services:
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: WEB_ORIGIN
-        value: https://propertysphere-web-eight.vercel.app
+        sync: false
   - type: web
     name: propertiesphere-analytics
     runtime: docker

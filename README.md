@@ -118,7 +118,7 @@ A Postman collection is in `postman/PropertySphere.postman_collection.json`.
 ## Deployment
 
 - **Web**: Vercel project linked to `Akshatkr09/Project-PropertySphere`, root directory `apps/web`, production branch `main`.
-- **API**: Render Docker web service using `apps/api/Dockerfile`; configure `DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `WEB_ORIGIN` and `ANALYTICS_URL` in Render.
+- **API**: Render Docker web service using `apps/api/Dockerfile`; configure `DATABASE_URL` and `WEB_ORIGIN` in Render; the Blueprint generates the JWT secrets.
 - **Analytics**: Render Docker web service using `services/analytics/Dockerfile`.
 - **Database**: Neon PostgreSQL project `propertysphere`, region Singapore. The database is private to the app connection and should not be exposed as a public endpoint.
 
