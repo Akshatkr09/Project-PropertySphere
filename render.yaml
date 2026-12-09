@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: propertiesphere-api
+    runtime: docker
+    repo: https://github.com/Akshatkr09/Project-PropertySphere
+    branch: main
+    dockerContext: ./apps/api
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /ready
+    region: singapore
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        value: https://propertysphere-web-eight.vercel.app
+  - type: web
+    name: propertiesphere-analytics
+    runtime: docker
+    repo: https://github.com/Akshatkr09/Project-PropertySphere
+    branch: main
+    dockerContext: ./services/analytics
+    dockerfilePath: ./services/analytics/Dockerfile
+    healthCheckPath: /health
+    region: singapore
+    plan: free

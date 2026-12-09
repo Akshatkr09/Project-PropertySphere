@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "PropertySphere API",
+    "description": "API collection for the PropertySphere rental lifecycle assessment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "listingId", "value": "" },
+    { "key": "rentScheduleId", "value": "" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Register tenant", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fullName\":\"Sample Tenant\",\"email\":\"sample.tenant@example.test\",\"password\":\"StrongPass!2026\",\"accountType\":\"TENANT\"}" }, "url": "{{baseUrl}}/api/v1/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"tenant@demo.propertysphere.test\",\"password\":\"DemoPass!2026\"}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Search properties", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/properties?city=Patna&limit=12" } },
+    { "name": "Create inquiry", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"listingId\":\"{{listingId}}\",\"message\":\"Could you share a suitable time for a viewing?\"}" }, "url": "{{baseUrl}}/api/v1/inquiries" } },
+    { "name": "Apply to listing", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"listingId\":\"{{listingId}}\",\"monthlyIncome\":65000,\"employmentStatus\":\"Employed\"}" }, "url": "{{baseUrl}}/api/v1/applications" } },
+    { "name": "List leases", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/leases" } },
+    { "name": "Pay rent (sandbox)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"rentScheduleId\":\"{{rentScheduleId}}\",\"idempotencyKey\":\"postman-rent-payment-0001\"}" }, "url": "{{baseUrl}}/api/v1/payments" } },
+    { "name": "Analytics metrics", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"units\":[{\"monthly_rent\":18000,\"occupied\":true,\"maintenance_cost\":1200},{\"monthly_rent\":24000,\"occupied\":false,\"maintenance_cost\":0}],\"annual_operating_expenses\":18000,\"estimated_property_value\":3500000,\"outstanding_rent\":0}" }, "url": "http://localhost:8000/analytics/property" } },
+    { "name": "Geo search", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"origin\":{\"id\":\"patna\",\"latitude\":25.5941,\"longitude\":85.1376},\"candidates\":[{\"id\":\"nearby\",\"latitude\":25.6000,\"longitude\":85.1400}],\"radius_km\":10}" }, "url": "http://localhost:8000/geo/search" } }
+  ]
+}
