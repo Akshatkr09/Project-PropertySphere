@@ -62,11 +62,17 @@ Compose services: web `3000`, API `4000`, analytics `8000`, PostgreSQL `5432`, R
 
 The initial database schema is applied with `prisma db push`; the reviewed SQL migration also installs the PostgreSQL active-lease overlap trigger. For a new database, run the migration SQL from `apps/api/prisma/migrations/20261209170000_init/migration.sql` after schema creation to install that trigger. The seed script creates synthetic accounts with the password `DemoPass!2026`:
 
-| Role | Email |
-|---|---|
-| Owner | `owner@demo.propertysphere.test` |
-| Tenant | `tenant@demo.propertysphere.test` |
-| Facility manager | `facility@demo.propertysphere.test` |
+| Role | Email | Password |
+|---|---|---|
+| Owner | `owner@demo.propertysphere.test` | `DemoPass!2026` |
+| Tenant | `tenant@demo.propertysphere.test` | `DemoPass!2026` |
+| Facility manager | `facility@demo.propertysphere.test` | `DemoPass!2026` |
+
+These are synthetic public demonstration accounts. Do not use them for real personal information or production activity.
+
+### Live demonstration data
+
+The hosted Neon database is preloaded with 3 demo accounts, 4 sample properties, 4 units, 3 active listings, an inquiry, a rental application, a requested site visit, an active lease with rent schedule and deposit, and 2 maintenance requests. Sample addresses are in Patna, Bihar. The payment and lease-signature workflows remain assessment sandboxes; no real money or legally binding signatures are involved.
 
 Change seeded credentials for any shared deployment. Brokers and administrators should be provisioned by an administrator, not through public signup.
 
@@ -117,12 +123,12 @@ A Postman collection is in `postman/PropertySphere.postman_collection.json`.
 
 ## Deployment
 
-- **Web**: Vercel project linked to `Akshatkr09/Project-PropertySphere`, root directory `apps/web`, production branch `main`.
-- **API**: Render Docker web service using `apps/api/Dockerfile`; configure `DATABASE_URL` and `WEB_ORIGIN` in Render; the Blueprint generates the JWT secrets.
-- **Analytics**: Render Docker web service using `services/analytics/Dockerfile`.
-- **Database**: Neon PostgreSQL project `propertysphere`, region Singapore. The database is private to the app connection and should not be exposed as a public endpoint.
+- **Web**: [PropertySphere production app](https://propertysphere-web-eight.vercel.app) — Vercel, root directory `apps/web`.
+- **API**: [Express API](https://propertiesphere-api-1ioh.onrender.com) — Render Docker service; health at `/health`, readiness at `/ready`, OpenAPI at `/api/v1/openapi.json`.
+- **Analytics**: [FastAPI health](https://propertiesphere-analytics-1ioh.onrender.com/health) — Render Docker service.
+- **Database**: Neon PostgreSQL, Singapore region. The database is private to the app connection and is not exposed as a public endpoint.
 
-The repository contains the Dockerfiles, CI, migration SQL, architecture notes and environment template. Render and Vercel deployment URLs should be recorded here only after their health checks and build statuses have been verified.
+GitHub Actions CI passed for the deployed commit. The repository contains the Dockerfiles, CI, migration SQL, architecture notes and environment template.
 
 ## Known assessment limitations
 
