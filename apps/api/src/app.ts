@@ -16,7 +16,7 @@ app.use(express.json({limit:'1mb'}));
 app.use((req,res,next)=>{const id=req.header('x-request-id')||crypto.randomUUID();res.setHeader('x-request-id',id);(req as any).requestId=id;next();});
 app.use('/api/v1/auth',rateLimit({windowMs:900000,limit:30,standardHeaders:true,legacyHeaders:false}));
 app.get('/health',(_q,s)=>s.json({status:'ok',service:'propertysphere-api'}));
-app.get('/ready',async(_q,s,n)=>{try{await prisma.$queryRaw\`SELECT 1\`;s.json({status:'ready'});}catch(e){n(e);}});
+app.get('/ready',async(_q,s,n)=>{try{await prisma.$queryRaw`SELECT 1`;s.json({status:'ready'});}catch(e){n(e);}});
 app.get('/api/v1/openapi.json',(_q,s)=>s.json(openApi));
 app.get('/api/v1/docs',(_q,s)=>s.type('html').send('<h1>PropertySphere API</h1><a href="/api/v1/openapi.json">OpenAPI JSON</a>'));
 app.post('/api/v1/auth/register',async(q,s,n)=>{try{s.status(201).json({data:await register(q.body)});}catch(e){n(e);}});
